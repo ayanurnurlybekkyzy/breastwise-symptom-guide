@@ -1,8 +1,11 @@
-import { RotateCcw, SendHorizontal } from "lucide-react";
+import { useMutation } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { RotateCcw, SendHorizontal, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 
 import { LogoMark } from "@/components/site/Logo";
-import { useT } from "@/i18n";
+import { useLang, useT } from "@/i18n";
+import { requestAiFollowUp } from "@/lib/assessment-ai.functions";
 import { buildReport, type AssessmentReport } from "@/lib/assessment/report";
 import type { Answers } from "@/lib/assessment/types";
 import { cn } from "@/lib/utils";
@@ -36,10 +39,22 @@ function Bubble({ from, name, children }: { from: "assistant" | "user"; name: st
 
 /**
  * One assessment session. Everything lives in component state only: nothing is
- * written to cookies or browser storage, and nothing is sent to a server.
+ * written to cookies or browser storage. When the AI assistant is connected, the
+ * description is sent once to the server to be read by the model and is not stored.
  */
-function Session({ number, onNew }: { number: number; onNew: () => void }) {
+function Session({ number, aiConnected, onNew }: { number: number; aiConnected: boolean; onNew: () => void }) {
   const t = useT().assessment;
+  const lang = useLang();
+  const askAi = useServerFn(requestAiFollowUp);
+  const ai = useMutation({ mutationFn: (text: string) => askAi({ data: { description: text, lang } }) });
+  const suggested = ai.data?.status === "ok" ? ai.data.suggestedSymptoms : [];
+  const aiNote = ai.isError || ai.data?.status === "unavailable"
+    ? t.aiFailed
+    : ai.data?.status === "ok"
+      ? suggested.length > 0
+        ? t.aiPrefilled
+        : t.aiNothing
+      : null;
   const [draft, setDraft] = useState("");
   const [description, setDescription] = useState<string | null>(null);
   const [report, setReport] = useState<AssessmentReport | null>(null);
@@ -49,7 +64,7 @@ function Session({ number, onNew }: { number: number; onNew: () => void }) {
   useEffect(() => {
     if (report) reportRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     else if (description) endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [description, report]);
+  }, [description, report, ai.isPending]);
 
   function send(event: FormEvent) {
     event.preventDefault();
@@ -57,6 +72,7 @@ function Session({ number, onNew }: { number: number; onNew: () => void }) {
     if (!text) return;
     setDescription(text);
     setDraft("");
+    if (aiConnected) ai.mutate(text);
   }
 
   function submitAnswers(answers: Answers) {
@@ -90,15 +106,29 @@ function Session({ number, onNew }: { number: number; onNew: () => void }) {
               <Bubble from="user" name={t.you}>
                 {description}
               </Bubble>
-              <Bubble from="assistant" name={t.assistant}>
-                {t.followUpIntro}
-              </Bubble>
-              {report ? (
-                <Bubble from="user" name={t.you}>
-                  {t.answersSent}
+              {ai.isPending ? (
+                <Bubble from="assistant" name={t.assistant}>
+                  {t.aiReading}
                 </Bubble>
               ) : (
-                <FollowUpForm onSubmit={submitAnswers} />
+                <>
+                  <Bubble from="assistant" name={t.assistant}>
+                    {t.followUpIntro}
+                  </Bubble>
+                  {aiNote && (
+                    <p className="grid grid-cols-[auto_minmax(0,1fr)] gap-3 rounded-2xl border border-border bg-muted p-4 text-sm leading-relaxed text-foreground">
+                      <Sparkles className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                      <span>{aiNote}</span>
+                    </p>
+                  )}
+                  {report ? (
+                    <Bubble from="user" name={t.you}>
+                      {t.answersSent}
+                    </Bubble>
+                  ) : (
+                    <FollowUpForm onSubmit={submitAnswers} initialSymptoms={suggested} />
+                  )}
+                </>
               )}
             </>
           )}
@@ -149,8 +179,8 @@ function Session({ number, onNew }: { number: number; onNew: () => void }) {
   );
 }
 
-export function AssessmentChat() {
+export function AssessmentChat({ aiConnected }: { aiConnected: boolean }) {
   const [session, setSession] = useState(1);
   // A new key discards every piece of state from the previous session.
-  return <Session key={session} number={session} onNew={() => setSession((n) => n + 1)} />;
+  return <Session key={session} number={session} aiConnected={aiConnected} onNew={() => setSession((n) => n + 1)} />;
 }

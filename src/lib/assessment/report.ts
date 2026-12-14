@@ -4,7 +4,7 @@ import { ROUTINE_SOURCES, URGENCY_RULES, type RuleId, type UrgencyRule } from ".
 
 export interface AssessmentReport {
   answers: Answers;
-  /** The user's own description, shown back verbatim and never interpreted. */
+  /** The user's own description, shown back verbatim. It never affects the urgency level. */
   description: string;
   signs: RuleId[];
   urgency: UrgencyLevel;

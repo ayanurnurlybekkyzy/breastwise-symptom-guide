@@ -88,7 +88,7 @@ export const en = {
     session: "Session",
     newSession: "Start new assessment",
     privacy:
-      "Nothing you enter is saved. Closing or refreshing the page erases it. Please do not include your name or other identifying details.",
+      "This site does not save anything you enter, and closing or refreshing the page erases it. Your description is sent to an AI model to be read, so please do not include your name or other identifying details.",
     assistant: "BreastGuard",
     you: "You",
     welcome: "Hello. Please describe, in your own words, the breast-related change or symptom you have noticed.",
@@ -97,6 +97,14 @@ export const en = {
     send: "Send",
     followUpIntro: "Thank you. To organise this information, please answer the following questions together.",
     answersSent: "Answers submitted.",
+    aiReading:
+      "Reading your description…",
+    aiPrefilled:
+      "The AI assistant read your description and pre-selected the symptoms it found in it. It can make mistakes: please check every answer and correct anything that is wrong.",
+    aiNothing:
+      "The AI assistant did not find any of the listed symptoms in your description. Please select the ones that apply yourself.",
+    aiFailed:
+      "The AI assistant could not read your description this time. Please answer the questions yourself; the report does not depend on it.",
     finished: "This assessment is complete. Start a new one to begin again with a clean session.",
     form: {
       age: "Your age group",
@@ -209,13 +217,13 @@ export const en = {
     how: {
       title: "How the platform works",
       steps: [
-        { title: "Free-text description", body: "You describe the change in your own words. The text stays in your browser session and is shown back to you in the report." },
+        { title: "Free-text description", body: "You describe the change in your own words. An AI model reads the text to pre-select the symptoms it mentions, and the text is shown back to you in the report." },
         { title: "Structured follow-up", body: "A fixed set of relevant questions is asked together to capture age group, symptoms, side, duration and context." },
         { title: "Rule-based urgency", body: "A separate, transparent rule set compares your answers with published guidance and assigns one of three levels: routine, prompt or urgent." },
         { title: "Sourced report", body: "The report lists your symptoms, the signs identified, next steps and the sources behind each recommendation." },
       ],
       aiNote:
-        "The AI language model is not connected in this version. The platform is built so that a model can later be added through a secure server-side connection to help understand free-text descriptions. Even then, urgency levels will continue to come from the separate rule set, never from the model.",
+        "An AI language model reads your free-text description through a secure server-side connection and pre-selects the listed symptoms it mentions, for you to confirm or correct. It does not diagnose, advise or assign urgency: urgency levels come only from the separate rule set, never from the model.",
     },
     science: {
       title: "Scientific foundation",
@@ -239,7 +247,7 @@ export const en = {
     },
     privacy: {
       title: "Privacy",
-      body: "There are no user accounts and no consultation history. The platform uses no cookies, browser storage or analytics. Each assessment exists only in the open page and is erased when you start a new one, refresh or close it.",
+      body: "There are no user accounts and no consultation history. The platform uses no cookies, browser storage or analytics. Each assessment exists only in the open page and is erased when you start a new one, refresh or close it. Your description is sent once to the AI model to be read; this site does not store it.",
     },
   },
   education: {

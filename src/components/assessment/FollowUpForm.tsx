@@ -67,10 +67,17 @@ function Block({ children }: { children: ReactNode }) {
   return <div className="border-t border-border pt-5 first:border-t-0 first:pt-0">{children}</div>;
 }
 
-export function FollowUpForm({ onSubmit }: { onSubmit: (answers: Answers) => void }) {
+export function FollowUpForm({
+  onSubmit,
+  initialSymptoms = [],
+}: {
+  onSubmit: (answers: Answers) => void;
+  /** Symptoms pre-selected for the user to confirm or correct. */
+  initialSymptoms?: SymptomId[];
+}) {
   const f = useT().assessment.form;
   const [ageGroup, setAgeGroup] = useState<AgeGroup | null>(null);
-  const [symptoms, setSymptoms] = useState<SymptomId[]>([]);
+  const [symptoms, setSymptoms] = useState<SymptomId[]>(initialSymptoms);
   const [side, setSide] = useState<Side | null>(null);
   const [duration, setDuration] = useState<Duration | null>(null);
   const [fever, setFever] = useState<YesNo | null>(null);

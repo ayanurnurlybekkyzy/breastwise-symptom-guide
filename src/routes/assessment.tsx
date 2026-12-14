@@ -42,7 +42,7 @@ function Assessment() {
         )}
 
         <div className="mt-8">
-          <AssessmentChat />
+          <AssessmentChat aiConnected={status.connected} />
         </div>
       </div>
     </div>

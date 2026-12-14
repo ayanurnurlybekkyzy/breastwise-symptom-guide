@@ -1,18 +1,20 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
+import { suggestSymptoms } from "./assessment-ai.server";
 import type { AiAssistantStatus, AiFollowUpResult } from "./assessment/ai-contract";
 
 /**
- * Server-side entry points for the language model. No model is connected yet, so
- * both report that plainly and nothing is generated or pretended.
- *
- * To connect a model later: call it inside these handlers only, read its key from
- * the server environment inside the handler, and keep the response within
- * AiFollowUpResult. The key must never reach browser code.
+ * Server-side entry points for the language model. The model only suggests which
+ * listed symptoms a description mentions; urgency stays in urgency-rules.ts.
+ * The key is read from the server environment and never reaches browser code.
  */
+function isConfigured(): boolean {
+  return Boolean(process.env["LOVABLE_API_KEY"]);
+}
+
 export const getAiAssistantStatus = createServerFn({ method: "GET" }).handler(
-  async (): Promise<AiAssistantStatus> => ({ connected: false }),
+  async (): Promise<AiAssistantStatus> => ({ connected: isConfigured() }),
 );
 
 export const requestAiFollowUp = createServerFn({ method: "POST" })
@@ -24,4 +26,7 @@ export const requestAiFollowUp = createServerFn({ method: "POST" })
       })
       .parse(data),
   )
-  .handler(async (): Promise<AiFollowUpResult> => ({ status: "not_configured" }));
+  .handler(async ({ data }): Promise<AiFollowUpResult> => {
+    if (!isConfigured()) return { status: "not_configured" };
+    return suggestSymptoms(data.description);
+  });
