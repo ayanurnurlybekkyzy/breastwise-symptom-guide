@@ -63,7 +63,7 @@ export const en = {
     howTitle: "How it works",
     steps: [
       { title: "Describe", body: "Write what you have noticed in your own words. You can start typing straight away." },
-      { title: "Answer", body: "Respond to a short set of follow-up questions, asked together rather than one at a time." },
+      { title: "Answer", body: "Answer the assistant's follow-up questions in a normal conversation, in your own words." },
       { title: "Review", body: "Receive a structured report: your symptoms, any signs that guidance treats as concerning, and an urgency level." },
       { title: "Act", body: "Use the report to speak with a qualified healthcare professional, who can examine you and arrange tests." },
     ],
@@ -80,37 +80,30 @@ export const en = {
   },
   assessment: {
     title: "AI Symptom Assessment",
-    intro: "Describe what you have noticed, answer the follow-up questions and receive a structured report with sourced guidance.",
-    statusLabel: "Guided mode",
+    intro: "Tell the assistant what you have noticed. It asks a few follow-up questions in a normal conversation and then shows a structured report with sourced guidance.",
+    statusLabel: "Assistant unavailable",
     statusConnected: "AI assistant connected",
     statusNote:
-      "The AI language model is not connected in this version. Your description is not interpreted by a model: the report is built from your answers to the structured questions, using rules drawn from published guidance.",
+      "The AI assistant cannot be reached right now, so an assessment cannot be started. Please try again later. If a change worries you, contact a doctor without waiting.",
     session: "Session",
     newSession: "Start new assessment",
     privacy:
-      "This site does not save anything you enter, and closing or refreshing the page erases it. Your description is sent to an AI model to be read, so please do not include your name or other identifying details.",
+      "This site does not save anything you enter, and closing or refreshing the page erases it. Your messages are sent to an AI model so it can reply, so please do not include your name or other identifying details.",
     assistant: "BreastGuard",
     you: "You",
-    welcome: "Hello. Please describe, in your own words, the breast-related change or symptom you have noticed.",
+    welcome:
+      "Hello. Tell me in your own words what change or symptom in your breast you have noticed. I will ask a few questions and then put together a report. I cannot give a diagnosis.",
     inputLabel: "Your message",
     inputPlaceholder: "Describe what you have noticed…",
     send: "Send",
-    followUpIntro: "Thank you. To organise this information, please answer the following questions together.",
-    answersSent: "Answers submitted.",
-    aiReading:
-      "Reading your description…",
-    aiPrefilled:
-      "The AI assistant read your description and pre-selected the symptoms it found in it. It can make mistakes: please check every answer and correct anything that is wrong.",
-    aiNothing:
-      "The AI assistant did not find any of the listed symptoms in your description. Please select the ones that apply yourself.",
-    aiFailed:
-      "The AI assistant could not read your description this time. Please answer the questions yourself; the report does not depend on it.",
-    finished: "This assessment is complete. Start a new one to begin again with a clean session.",
+    typing: "BreastGuard is writing…",
+    aiFailed: "The assistant could not reply this time. Your messages are still here.",
+    retry: "Try again",
+    limitReached: "This conversation has reached its length limit. Start a new assessment to continue.",
+    reportHint: "If anything in this report is wrong or missing, write it in the chat and the report will be updated.",
     form: {
       age: "Your age group",
       ageOptions: { under30: "Under 30", "30to49": "30–49", "50plus": "50 or over" },
-      symptoms: "Which of these have you noticed? Select all that apply.",
-      noneHint: "Leave all unselected if none apply.",
       symptomOptions: {
         breastLump: "A lump or swelling in the breast or chest",
         armpitLump: "A lump or swelling in the armpit",
@@ -131,8 +124,6 @@ export const en = {
       yes: "Yes",
       no: "No",
       unsure: "Not sure",
-      submit: "Generate report",
-      required: "Please answer every question to continue.",
     },
     report: {
       title: "Assessment report",
@@ -141,7 +132,7 @@ export const en = {
       summaryTitle: "Summary of reported symptoms",
       yourWords: "In your own words",
       reportedSymptoms: "Reported symptoms",
-      noneReported: "None of the listed symptoms were selected.",
+      noneReported: "None of the listed symptoms were reported.",
       details: "Details",
       signsTitle: "Potentially concerning signs identified",
       noSigns:
@@ -217,13 +208,13 @@ export const en = {
     how: {
       title: "How the platform works",
       steps: [
-        { title: "Free-text description", body: "You describe the change in your own words. An AI model reads the text to pre-select the symptoms it mentions, and the text is shown back to you in the report." },
-        { title: "Structured follow-up", body: "A fixed set of relevant questions is asked together to capture age group, symptoms, side, duration and context." },
+        { title: "A conversation", body: "You describe the change in your own words, and an AI assistant asks follow-up questions in the chat about age group, symptoms, side, duration and context." },
+        { title: "Structured answers", body: "The assistant turns what you said into a fixed set of answers, and the report shows them back to you so you can correct anything it misunderstood." },
         { title: "Rule-based urgency", body: "A separate, transparent rule set compares your answers with published guidance and assigns one of three levels: routine, prompt or urgent." },
         { title: "Sourced report", body: "The report lists your symptoms, the signs identified, next steps and the sources behind each recommendation." },
       ],
       aiNote:
-        "An AI language model reads your free-text description through a secure server-side connection and pre-selects the listed symptoms it mentions, for you to confirm or correct. It does not diagnose, advise or assign urgency: urgency levels come only from the separate rule set, never from the model.",
+        "An AI language model holds the conversation through a secure server-side connection and records your answers in a fixed list. It is instructed not to diagnose, reassure or advise, and it can make mistakes, so check the summary in the report. Urgency levels come only from the separate rule set, never from the model.",
     },
     science: {
       title: "Scientific foundation",
@@ -247,7 +238,7 @@ export const en = {
     },
     privacy: {
       title: "Privacy",
-      body: "There are no user accounts and no consultation history. The platform uses no cookies, browser storage or analytics. Each assessment exists only in the open page and is erased when you start a new one, refresh or close it. Your description is sent once to the AI model to be read; this site does not store it.",
+      body: "There are no user accounts and no consultation history. The platform uses no cookies, browser storage or analytics. Each assessment exists only in the open page and is erased when you start a new one, refresh or close it. Your messages are sent to the AI model so it can reply; this site does not store them.",
     },
   },
   education: {
