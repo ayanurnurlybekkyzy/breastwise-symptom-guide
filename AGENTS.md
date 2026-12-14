@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Language lives in the `?lang=` search param validated in `__root.tsx`; every `<Link>` passes `search={langSearch(lang)}`. Why: no cookies or browser storage are allowed.
+- All visible text comes from `src/i18n/{en,ru,kk}.ts`; `en.ts` defines the `Dictionary` type the others must satisfy. Why: the three languages must stay complete.
+- Urgency levels are decided only in `src/lib/assessment/urgency-rules.ts`; each rule cites a `SOURCES` id. No language model may assign a level. Why: medical safety, rules need clinical review.
+- Any language-model call goes in `src/lib/assessment-ai.functions.ts` (server only) and returns `AiFollowUpResult`. Why: keys stay off the browser and the UI must report the real connection state.
+- Assessment state is React state inside `AssessmentChat` only. Why: sessions must not be saved.
